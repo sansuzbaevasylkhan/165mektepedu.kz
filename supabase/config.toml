@@ -1,0 +1,2 @@
+[functions.telegram-director-auth]
+verify_jwt = false
