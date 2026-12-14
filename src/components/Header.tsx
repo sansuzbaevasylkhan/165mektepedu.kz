@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Logo } from './Logo';
 import { Icon } from './Icons';
@@ -6,6 +6,7 @@ import { NotificationsBell } from './NotificationsBell';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { useT } from '../i18n';
+import { useAccessibleDrawer } from '../lib/useAccessibleDrawer';
 
 export function ThemeToggle() {
   const { theme, toggle } = useTheme();
@@ -23,6 +24,8 @@ export function Header() {
   const { profile, isAdmin, isDirector, isTeacher, signOut } = useAuth();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const closeDrawer = useCallback(() => setOpen(false), []);
+  const drawerRef = useAccessibleDrawer<HTMLElement>(open, closeDrawer);
   const loc = useLocation();
   const nav = useNavigate();
 
@@ -76,15 +79,17 @@ export function Header() {
           {profile && <NotificationsBell />}
           <ThemeToggle />
           <button className="icon-btn burger" onClick={() => setOpen((v) => !v)}
-            aria-label={open ? t('nav.close') : t('nav.menu')} aria-expanded={open}>
+            aria-label={open ? t('nav.close') : t('nav.menu')} aria-expanded={open} aria-controls="site-navigation-drawer">
             <Icon name={open ? 'close' : 'menu'} size={24} />
           </button>
         </div>
       </div>
       <div className={`drawer-back ${open ? 'open' : ''}`} onClick={() => setOpen(false)} />
-      <aside className={`drawer glass ${open ? 'open' : ''}`} aria-hidden={!open}>
+      <aside id="site-navigation-drawer" ref={drawerRef} className={`drawer glass ${open ? 'open' : ''}`}
+        role="dialog" aria-modal={open || undefined} aria-label="Сайт мәзірі" aria-hidden={!open}>
         <div className="drawer-head">
           <Link to="/" className="logo"><span className="logo-text">165 <b>MEKTEP</b></span></Link>
+          <button className="icon-btn drawer-close" onClick={closeDrawer} aria-label={t('nav.close')}><Icon name="close" /></button>
         </div>
         <nav className="drawer-nav" aria-label="Мобильді мәзір">{links}</nav>
       </aside>

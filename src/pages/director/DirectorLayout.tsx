@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';import { Logo } from '../../components/Logo';
 import { ThemeToggle } from '../../components/Header';
 import { NotificationsBell } from '../../components/NotificationsBell';
@@ -6,6 +6,7 @@ import { EmergencyBanner } from '../../components/EmergencyBanner';
 import { Icon, type IconName } from '../../components/Icons';
 import { useAuth } from '../../context/AuthContext';
 import { useSeo } from '../../lib/seo';
+import { useAccessibleDrawer } from '../../lib/useAccessibleDrawer';
 
 interface DirectorLink { to: string; label: string; icon: IconName; end?: boolean; search?: string }
 interface DirectorGroup { title: string; items: DirectorLink[]; isNew?: boolean }
@@ -68,6 +69,8 @@ export default function DirectorLayout() {
   const nav = useNavigate();
   const { pathname, search } = useLocation();
   const [open, setOpen] = useState(false);
+  const closeDrawer = useCallback(() => setOpen(false), []);
+  const drawerRef = useAccessibleDrawer<HTMLElement>(open, closeDrawer);
 
   useEffect(() => { setOpen(false); }, [pathname, search]);
   useEffect(() => {
@@ -90,7 +93,7 @@ export default function DirectorLayout() {
     <div className="admin allow-copy">
       <EmergencyBanner />
       <header className="admin-top">
-        <button className="icon-btn admin-burger" aria-label="Мәзірді ашу" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <button className="icon-btn admin-burger" aria-label={open ? 'Мәзірді жабу' : 'Мәзірді ашу'} aria-expanded={open} aria-controls="director-panel-navigation" onClick={() => setOpen(!open)}>
           <Icon name={open ? 'close' : 'menu'} />
         </button>
         <Logo to="/direktor-admin" />
@@ -103,13 +106,13 @@ export default function DirectorLayout() {
         <button className="icon-btn" aria-label="Шығу" title="Шығу" onClick={() => void exit()}><Icon name="out" /></button>
       </header>
 
-      {open && <div className="admin-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />}
+      {open && <div className="admin-backdrop" onClick={closeDrawer} aria-hidden="true" />}
 
       <div className="admin-body">
-        <aside className={`admin-nav ${open ? 'open' : ''}`} aria-label="Директор мәзірі">
+        <aside id="director-panel-navigation" ref={drawerRef} className={`admin-nav ${open ? 'open' : ''}`} aria-label="Директор мәзірі" role={open ? 'dialog' : undefined} aria-modal={open || undefined}>
           <div className="admin-nav-head">
             <span>{profile?.last_name} {profile?.first_name}</span>
-            <button className="icon-btn admin-nav-close" aria-label="Мәзірді жабу" onClick={() => setOpen(false)}><Icon name="close" /></button>
+            <button className="icon-btn admin-nav-close" aria-label="Мәзірді жабу" onClick={closeDrawer}><Icon name="close" /></button>
           </div>
           {GROUPS.map((g) => (
             <div key={g.title} className="admin-group">
