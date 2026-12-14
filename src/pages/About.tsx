@@ -13,6 +13,33 @@ import { useSettings } from '../context/SettingsContext';
 import { lines, parseJson, type AboutContent } from '../lib/settings';
 import type { ContentItem } from '../types';
 
+const facebookGallery: ContentItem[] = [
+  {
+    id: 'facebook-school-building', kind: 'gallery', title: 'Мектеп ғимараты',
+    subtitle: 'С. Сейфуллин атындағы №165 орта мектеп',
+    image_url: '/images/facebook-school-building.jpg', sort_order: 1,
+  },
+  {
+    id: 'facebook-olympiad-winners', kind: 'gallery', title: 'Олимпиада жүлдегерлері',
+    subtitle: 'Республикалық олимпиаданың аудандық кезеңіндегі жетістік',
+    image_url: '/images/facebook-olympiad-winners.jpg', sort_order: 2,
+  },
+  {
+    id: 'facebook-school-event', kind: 'gallery', title: 'Мектептегі іс-шара',
+    subtitle: 'Оқушылардың мектеп өміріндегі ортақ сәттері',
+    image_url: '/images/facebook-school-event.jpg', sort_order: 3,
+  },
+];
+
+const facebookStudentAchievements: ContentItem[] = [
+  {
+    id: 'facebook-district-olympiad', kind: 'student_achievement',
+    title: 'Олимпиаданың аудандық кезеңіндегі жүлделі орындар',
+    subtitle: 'Мектеп оқушылары республикалық олимпиаданың аудандық кезеңінде жүлдегер атанды.',
+    image_url: null, sort_order: 1,
+  },
+];
+
 function PersonCard({ item }: { item: ContentItem }) {
   return (
     <div className="card person">
@@ -51,6 +78,8 @@ export default function About() {
   const schoolAchievements = useAsync(() => api.content('achievement'), []);
   const studentAchievements = useAsync(() => api.content('student_achievement'), []);
   const gallery = useAsync(() => api.content('gallery'), []);
+  const galleryItems = [...facebookGallery, ...(gallery.data ?? [])];
+  const studentAchievementItems = [...facebookStudentAchievements, ...(studentAchievements.data ?? [])];
   useRealtime(['content_items'], () => {
     teachers.reload();
     schoolAchievements.reload();
@@ -113,26 +142,26 @@ export default function About() {
       <section className="section">
         <div className="container">
           <h2 className="section-title">Оқушылардың жетістіктері</h2>
-          {studentAchievements.loading ? <Spinner />
-            : studentAchievements.error ? <ErrorState message={friendlyError(studentAchievements.error)} onRetry={studentAchievements.reload} />
-            : !studentAchievements.data?.length ? <Empty title="Оқушылар жетістіктері жақында жарияланады" text="Олимпиада, байқау және жарыстардағы табыстар осы бөлімде көрсетіледі." />
-            : <AchievementGrid items={studentAchievements.data} />}
+          {studentAchievements.loading && <Spinner />}
+          {!!studentAchievements.error && <ErrorState message={friendlyError(studentAchievements.error)} onRetry={studentAchievements.reload} />}
+          <AchievementGrid items={studentAchievementItems} />
         </div>
       </section>
 
       <section className="section alt">
         <div className="container">
           <h2 className="section-title">Фотогалерея</h2>
-          {gallery.loading ? <Spinner />
-            : gallery.error ? <ErrorState message={friendlyError(gallery.error)} onRetry={gallery.reload} />
-            : !gallery.data?.length ? <Empty title="Фотогалерея жақында толтырылады" />
-            : <div className="gallery">
-                {gallery.data.map((g) => (
-                  <button key={g.id} className="gallery-item" onClick={() => setPhoto(g)} aria-label={g.title || 'Фото'}>
-                    {g.image_url && <img src={g.image_url} alt={g.title} loading="lazy" />}
-                  </button>
-                ))}
-              </div>}
+          <p className="muted small">Мектептің Facebook парақшасындағы жария материалдар мен фотолар.</p>
+          <div className="gallery">
+            {galleryItems.map((g) => (
+              <button key={g.id} className="gallery-item" onClick={() => setPhoto(g)} aria-label={g.title || 'Фото'}>
+                {g.image_url && <img src={g.image_url} alt={g.title} loading="lazy" />}
+              </button>
+            ))}
+          </div>
+          {gallery.loading && <Spinner />}
+          {!!gallery.error && <ErrorState message={friendlyError(gallery.error)} onRetry={gallery.reload} />}
+          <a className="link-gold small" href="https://www.facebook.com/p/%D0%A1%D3%99%D0%BA%D0%B5%D0%BD-%D0%A1%D0%B5%D0%B9%D1%84%D1%83%D0%BB%D0%BB%D0%B8%D0%BD-%D0%90%D1%82%D1%8B%D0%BD%D0%B4%D0%B0%D2%93%D1%8B-%D0%9C%D0%B5%D0%BA%D1%82%D0%B5%D0%BF-100023985426704/" target="_blank" rel="noopener noreferrer">Facebook парақшасына өту</a>
         </div>
       </section>
 
