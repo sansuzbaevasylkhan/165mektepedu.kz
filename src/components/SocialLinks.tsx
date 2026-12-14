@@ -10,6 +10,10 @@ const PLATFORMS = [
   { id: 'telegram', label: 'Telegram' },
 ] as const;
 
+const DEFAULT_SOCIAL_URLS: Partial<Record<(typeof PLATFORMS)[number]['id'], string>> = {
+  facebook: 'https://www.facebook.com/p/%D0%A1%D3%99%D0%BA%D0%B5%D0%BD-%D0%A1%D0%B5%D0%B9%D1%84%D1%83%D0%BB%D0%BB%D0%B8%D0%BD-%D0%90%D1%82%D1%8B%D0%BD%D0%B4%D0%B0%D2%93%D1%8B-%D0%9C%D0%B5%D0%BA%D1%82%D0%B5%D0%BF-100023985426704',
+};
+
 export function SocialLinks({ big = false }: { big?: boolean }) {
   const { social } = useSettings();
   const t = useT();
@@ -17,7 +21,7 @@ export function SocialLinks({ big = false }: { big?: boolean }) {
     <ul className={`socials ${big ? 'big' : ''}`}>
       {PLATFORMS.map((p) => {
         const row = social.find((s) => s.platform === p.id);
-        const url = row && row.is_active ? row.url.trim() : '';
+        const url = row && !row.is_active ? '' : row?.url.trim() || DEFAULT_SOCIAL_URLS[p.id] || '';
         return (
           <li key={p.id}>
             {url ? (
