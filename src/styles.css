@@ -776,6 +776,15 @@ a.line:hover, .line.selected { border-color: var(--gold); }
 .assess-actions .btn { flex:1; }
 .assess-empty { display:grid; justify-items:center; gap:8px; padding:56px 16px; text-align:center; color:var(--muted); border:1px dashed var(--border-soft); border-radius:18px; background:var(--surface); }
 .assess-empty h2,.assess-empty p { margin:0; }
+.assess-calendar { padding:clamp(16px,3vw,28px); border:1px solid var(--border-soft); border-radius:18px; background:var(--surface); }
+.assess-calendar h2 { margin:0 0 16px; text-transform:capitalize; }
+.assess-calendar-event { display:grid; gap:5px; margin:10px 0; padding:14px 16px; border-left:5px solid #3984e8; border-radius:12px; background:var(--bg-alt); }
+.assess-calendar-event.tjb { border-color:#8a63d2; }
+.assess-calendar-event small { color:var(--muted); }
+.assess-large-text { font-size:1.12em; }
+.assess-high-contrast { --border-soft:#505050; }
+.assess-high-contrast .assess-card,.assess-high-contrast .assess-calendar { border-width:2px; }
+.assess-reduce-motion *, .assess-reduce-motion *::before, .assess-reduce-motion *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
 .assess-skeleton { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }.assess-skeleton i { height:210px; border-radius:18px; background:linear-gradient(90deg,var(--bg-alt),var(--surface),var(--bg-alt)); background-size:200%; animation:assessShimmer 1.3s infinite; }@keyframes assessShimmer{to{background-position:-200% 0}}
 .assess-overlay { position:fixed; z-index:1000; inset:0; display:grid; place-items:center; padding:16px; background:#07101dcc; backdrop-filter:blur(5px); }
 .assess-modal { width:min(900px,100%); max-height:min(92vh,1000px); overflow:auto; padding:clamp(18px,3vw,30px); border:1px solid var(--border-soft); border-radius:22px; background:var(--surface); box-shadow:0 28px 100px #0006; }
