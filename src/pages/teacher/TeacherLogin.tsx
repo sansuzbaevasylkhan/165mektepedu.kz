@@ -53,6 +53,14 @@ export default function TeacherLogin() {
           setError('Тіркелу аяқталмады. Телефон нөмірін тексеріп, қайта көріңіз.');
           return;
         }
+        // Тіркелуден кейін профиль мен рөлдің AuthContext-ке жүктелгенін күтеміз.
+        // Бұл /teacher бағытына өткенде RequireTeacher-дің кіру бетіне қайта бұруын болдырмайды.
+        const registeredProfile = await signIn(phone, password);
+        if (registeredProfile.role !== 'teacher') {
+          await signOut();
+          setError('Бұл аккаунтқа мұғалім құқығы берілмеген.');
+          return;
+        }
         nav('/teacher', { replace: true });
         return;
       }
@@ -65,7 +73,10 @@ export default function TeacherLogin() {
       }
       nav('/teacher', { replace: true });
     } catch (err) {
-      setError(friendlyError(err));
+      const message = friendlyError(err);
+      setError(mode === 'login' && message === 'Телефон нөмірі немесе құпиясөз қате.'
+        ? `${message} Алғаш рет кірсеңіз, төмендегі «Тіркелу» сілтемесін таңдаңыз.`
+        : message);
     } finally {
       setBusy(false);
     }
@@ -80,7 +91,9 @@ export default function TeacherLogin() {
         </div>
         <span className="admin-auth-kicker">TEACHER ACCESS</span>
         <h1>{mode === 'register' ? 'Мұғалім ретінде тіркелу' : 'Мұғалімдерге кіру'}</h1>
-        <p className="muted small">Жаңа аккаунтқа автоматты түрде тек мұғалім рөлі беріледі.</p>
+        <p className="muted small">{mode === 'login'
+          ? 'Аккаунтыңыз бар болса, телефон нөмірі мен құпиясөз арқылы кіріңіз. Бірінші рет болсаңыз, төмендегі «Тіркелу» сілтемесін таңдаңыз.'
+          : 'Аты-жөніңізді, телефон нөмірін және құпиясөзді енгізіңіз. Бір телефон нөмірімен бір ғана аккаунт ашылады; тіркелген соң мұғалім кабинеті ашылады.'}</p>
         <form className="form" onSubmit={submit} noValidate>
           {mode === 'register' && <>
             <Field label="Тегі"><input className="input" value={lastName} maxLength={60} autoComplete="family-name"
