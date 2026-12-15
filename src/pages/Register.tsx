@@ -14,7 +14,7 @@ const NAME_RE = /^[\p{L}][\p{L}\-' ]{1,58}$/u;
 
 function RegisterForm({ role }: { role: AuthRole }) {
   const t = useT();
-  const { signUp } = useAuth();
+  const { signUp, signIn, signOut } = useAuth();
   const toast = useToast();
   const nav = useNavigate();
   const [lastName, setLastName] = useState('');
@@ -43,6 +43,12 @@ function RegisterForm({ role }: { role: AuthRole }) {
     try {
       const r = await signUp({ role, firstName, lastName, phoneDigits: phone, password: pw });
       if (r.hasSession) {
+        const registeredProfile = await signIn(phone, pw);
+        if (registeredProfile.role !== role) {
+          await signOut();
+          setError(t('auth.wrongRole'));
+          return;
+        }
         toast.show(t('auth.registerOk'), 'success');
         nav('/cabinet', { replace: true });
       } else {

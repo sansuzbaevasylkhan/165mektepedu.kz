@@ -39,7 +39,9 @@ function LoginForm({ role, gate }: { role: AuthRole; gate?: boolean }) {
       }
     } catch (err) {
       const msg = friendlyError(err);
-      setError(msg.includes('Телефон нөмірі немесе') ? t('auth.loginFail') : msg);
+      setError(msg.includes('Телефон нөмірі немесе')
+        ? `${t('auth.loginFail')}. ${t('auth.firstLoginRegisterHint')}`
+        : msg);
     } finally {
       setBusy(false);
     }
@@ -63,9 +65,9 @@ export default function Login({ gate = false }: { gate?: boolean }) {
   return (
     <AuthShell
       title={gate ? t('auth.needLogin') : t('auth.loginTitle')}
-      subtitle={gate ? t('auth.needLoginText') : undefined}
+      subtitle={gate ? t('auth.needLoginText') : t('auth.loginHelp')}
       role={role} onRole={setRole}
-      footer={<span>{t('auth.noAccount')} <Link to="/register" className="link-gold">{t('nav.register')}</Link></span>}
+      footer={<span>{t('auth.firstVisit')} <Link to="/register" className="link-gold">{t('nav.register')}</Link></span>}
     >
       <LoginForm key={role} role={role} gate={gate} />
     </AuthShell>
