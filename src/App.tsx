@@ -15,6 +15,9 @@ import NotFound from './pages/NotFound';
 import Events from './pages/Events';
 import Faq from './pages/Faq';
 import Contact from './pages/Contact';
+import AcademicCalendar from './pages/AcademicCalendar';
+import ClassTeachers from './pages/ClassTeachers';
+import Clubs from './pages/Clubs';
 
 // Ауыр бөлімдер қажет болғанда ғана жүктеледі (жылдам ашылу үшін)
 const Ubt = lazy(() => import('./pages/Ubt'));
@@ -78,6 +81,7 @@ const DirectorLogin = lazy(() => import('./pages/director/DirectorLogin'));
 const DirectorLayout = lazy(() => import('./pages/director/DirectorLayout'));
 const DirectorDashboard = lazy(() => import('./pages/director/DirectorDashboard'));
 const ParentMeetingsAdmin = lazy(() => import('./pages/director/ParentMeetingsAdmin'));
+const AcademicCalendarAdmin = lazy(() => import('./pages/director/AcademicCalendarAdmin'));
 const DirectorTimetable = lazy(() => import('./pages/director/DirectorTimetable'));
 const DirectorHistory = lazy(() => import('./pages/director/DirectorHistory'));
 const AdminPermissions = lazy(() => import('./pages/director/AdminPermissions'));
@@ -98,6 +102,9 @@ export default function App() {
             <Route path="news/:id" element={<NewsDetail />} />
             <Route path="events" element={<Events />} />
             <Route path="bell-schedule" element={<BellSchedule />} />
+            <Route path="calendar" element={<AcademicCalendar />} />
+            <Route path="class-teachers" element={<ClassTeachers />} />
+            <Route path="clubs" element={<Clubs />} />
             <Route path="faq" element={<Faq />} />
             <Route path="contact" element={<Contact />} />
             <Route path="about" element={<About />} />
@@ -116,6 +123,7 @@ export default function App() {
             <Route path="alerts" element={<RequireAuth><AlertCenter /></RequireAuth>} />
             <Route path="cabinet/admission" element={<RequireAuth><ParentAdmission /></RequireAuth>} />
             <Route path="cabinet/meetings" element={<RequireAuth><ParentMeetings /></RequireAuth>} />
+            <Route path="cabinet/clubs" element={<RequireAuth><Clubs /></RequireAuth>} />
             <Route path="timetable" element={<RequireStaff><Timetable /></RequireStaff>} />
             <Route path="staff/admissions" element={<RequireStaff><StaffAdmissions /></RequireStaff>} />
             <Route path="*" element={<NotFound />} />
@@ -180,6 +188,9 @@ export default function App() {
             <Route index element={<DirectorDashboard />} />
             <Route path="parent-meetings" element={<ParentMeetingsAdmin />} />
             <Route path="bell-schedule" element={<BellSchedule manage />} />
+            <Route path="calendar" element={<AcademicCalendarAdmin />} />
+            <Route path="class-teachers" element={<ClassTeachers manage />} />
+            <Route path="clubs" element={<Clubs manage />} />
             <Route path="news" element={<NewsAdmin />} />
             <Route path="admissions" element={<AdmissionsAdmin />} />
             <Route path="documents" element={<DocumentsCenter />} />

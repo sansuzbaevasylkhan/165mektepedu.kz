@@ -51,6 +51,9 @@ export function Footer() {
             <li><Link to="/news">{t('nav.news')}</Link></li>
             <li><Link to="/events">Іс-шаралар күнтізбесі</Link></li>
             <li><Link to="/bell-schedule">Қоңырау кестесі</Link></li>
+            <li><Link to="/calendar">Оқу жылының күнтізбесі</Link></li>
+            <li><Link to="/clubs">Үйірмелер мен секциялар</Link></li>
+            <li><Link to="/class-teachers">Сынып жетекшілері</Link></li>
             <li><Link to="/cabinet/meetings">Ата-аналар жиналысы</Link></li>
             <li><Link to="/about">{t('nav.about')}</Link></li>
             <li><Link to="/cabinet/admission">Қабылдау және өтінім мәртебесі</Link></li>

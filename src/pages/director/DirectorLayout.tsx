@@ -17,6 +17,9 @@ const GROUPS: DirectorGroup[] = [
     items: [
       { to: '/direktor-admin', label: 'Басты панель', icon: 'chart', end: true },
       { to: '/direktor-admin/admissions', label: 'Оқушыларды қабылдау', icon: 'cap' },
+      { to: '/direktor-admin/calendar', label: 'Оқу жылының күнтізбесі', icon: 'calendar' },
+      { to: '/direktor-admin/clubs', label: 'Үйірмелер', icon: 'users' },
+      { to: '/direktor-admin/class-teachers', label: 'Сынып жетекшілері', icon: 'users' },
     ],
   },
   {

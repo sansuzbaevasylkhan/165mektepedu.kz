@@ -134,6 +134,7 @@ function StudentCabinet({ profile }: { profile: Profile }) {
   return (
     <>
       <DashboardHeader profile={profile} snapshot={dashboard.data} showStudentContext />
+      <div className="tch-quick"><Link to="/clubs" className="adm-quick-card"><Icon name="users" size={22}/><b>Үйірмелер</b><span className="muted small">Үйірмені таңдап, ата-анаңызға өтінім жіберіңіз</span></Link><Link to="/calendar" className="adm-quick-card"><Icon name="calendar" size={22}/><b>Оқу жылының күнтізбесі</b><span className="muted small">Демалыс, тоқсан және емтихан күндері</span></Link></div>
       {dashboard.loading && !dashboard.data ? <Spinner />
         : dashboard.error || !dashboard.data ? <ErrorState message={friendlyError(dashboard.error)} onRetry={dashboard.reload} />
         : <StudentSnapshot data={dashboard.data} mode="student" />}
@@ -270,6 +271,7 @@ function ParentCabinet({ profile }: { profile: Profile }) {
           <b>Ата-аналар жиналысы</b>
           <span className="muted small">Күнін қарап, балаңыз үшін қатысатыныңызды растаңыз</span>
         </Link>
+        <Link to="/cabinet/clubs" className="adm-quick-card"><Icon name="users" size={22}/><b>Үйірмеге жазылу өтінімдері</b><span className="muted small">Балаңыздың өтінімін қарап, мақұлдаңыз</span></Link>
         <Link to="/cabinet/admission" className="adm-quick-card">
           <Icon name="cap" size={22} />
           <b>Оқушыны мектепке қабылдау</b>
