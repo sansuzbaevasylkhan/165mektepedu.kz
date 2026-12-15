@@ -20,6 +20,12 @@ const GROUPS: DirectorGroup[] = [
     ],
   },
   {
+    title: 'Мектеп сайты',
+    items: [
+      { to: '/direktor-admin/news', label: 'Жаңалықтар мен іс-шаралар', icon: 'calendar' },
+    ],
+  },
+  {
     title: 'Құжаттар орталығы',
     isNew: true,
     items: [

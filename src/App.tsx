@@ -173,6 +173,7 @@ export default function App() {
           <Route path="direktor-admin/login" element={<DirectorLogin />} />
           <Route path="direktor-admin" element={<RequireDirector><DirectorLayout /></RequireDirector>}>
             <Route index element={<DirectorDashboard />} />
+            <Route path="news" element={<NewsAdmin />} />
             <Route path="admissions" element={<AdmissionsAdmin />} />
             <Route path="documents" element={<DocumentsCenter />} />
             <Route path="timetable" element={<DirectorTimetable />} />
