@@ -49,7 +49,11 @@ export function Footer() {
           <ul className="footer-links">
             <li><Link to="/">{t('nav.home')}</Link></li>
             <li><Link to="/news">{t('nav.news')}</Link></li>
+            <li><Link to="/events">Іс-шаралар күнтізбесі</Link></li>
             <li><Link to="/about">{t('nav.about')}</Link></li>
+            <li><Link to="/cabinet/admission">Қабылдау және өтінім мәртебесі</Link></li>
+            <li><Link to="/faq">Жиі қойылатын сұрақтар</Link></li>
+            <li><Link to="/contact">Кері байланыс</Link></li>
             <li><Link to="/ubt">{t('nav.ubt')}</Link></li>
             <li><Link to="/register">{t('nav.register')}</Link></li>
             <li><Link to="/login">{t('nav.login')}</Link></li>

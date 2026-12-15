@@ -12,6 +12,7 @@ import { friendlyError } from '../lib/errors';
 import { useRealtime } from '../lib/useRealtime';
 import { useT } from '../i18n';
 import { useSettings } from '../context/SettingsContext';
+import { supabase } from '../lib/supabase';
 import { parseAdvantages, parseDirections } from '../lib/settings';
 
 export function AboutSection({ title, intro }: { title?: string; intro?: string }) {
@@ -82,6 +83,20 @@ export function NewsSection() {
       </div>
     </section>
   );
+}
+
+export function EventsSection() {
+  const events = useAsync(async () => {
+    const { data, error } = await supabase.from('news').select('id,title,excerpt,event_at,event_location')
+      .eq('published', true).not('event_at', 'is', null).gte('event_at', new Date().toISOString()).order('event_at').limit(3);
+    if (error) throw error;
+    return data ?? [];
+  }, []);
+  useRealtime(['news'], events.reload);
+  return <section className="section alt"><div className="container">
+    <div className="section-row"><h2 className="section-title left">Алдағы іс-шаралар</h2><Link to="/events" className="link-gold">Күнтізбені ашу <Icon name="arrow" size={16} /></Link></div>
+    {events.loading ? <Spinner /> : events.error ? <ErrorState message={friendlyError(events.error)} onRetry={events.reload} /> : !events.data?.length ? <Empty title="Жарияланған алдағы шара әзірге жоқ" text="Мектеп іс-шараларының күндері осында көрінеді." /> : <div className="grid grid-3">{events.data.map((item) => <article className="card pad event-card" key={item.id}><time className="eyebrow" dateTime={item.event_at ?? undefined}>{item.event_at && new Date(item.event_at).toLocaleString('kk-KZ',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</time><h3>{item.title}</h3>{item.excerpt && <p className="muted">{item.excerpt}</p>}{item.event_location && <small>Өтетін орны: {item.event_location}</small>}</article>)}</div>}
+  </div></section>;
 }
 
 export function UbtSection() {

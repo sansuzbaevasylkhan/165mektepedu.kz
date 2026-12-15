@@ -20,6 +20,8 @@ const GROUPS: NavGroup[] = [
       { to: '/admin/subjects', label: 'Пәндер мен мұғалімдер', icon: 'book' },
       { to: '/admin/teachers/new', label: 'Жаңа мұғалім', icon: 'plus' },
       { to: '/admin/tasks', label: 'Тапсырмалар', icon: 'clipboard' },
+      { to: '/admin/news', label: 'Жаңалықтар мен күнтізбе', icon: 'calendar' },
+      { to: '/admin/contact', label: 'Кері байланыс өтінімдері', icon: 'mail' },
     ],
   },
   {

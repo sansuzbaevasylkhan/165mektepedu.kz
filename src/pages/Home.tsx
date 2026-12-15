@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
-  AboutSection, AchievementsSection, AdvantagesSection, DirectionsSection,
+  AboutSection, AchievementsSection, AdvantagesSection, DirectionsSection, EventsSection,
   NewsSection, SocialSection, UbtSection,
 } from '../components/HomeSections';
 import { Icon } from '../components/Icons';
@@ -67,6 +67,7 @@ export default function Home() {
         </div>
       </section>
 
+      <EventsSection />
       {homeSectionOrder(settings.home_sections).map((id) => sections[id])}
     </>
   );

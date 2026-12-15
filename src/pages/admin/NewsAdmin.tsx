@@ -10,8 +10,8 @@ import { fmtDate } from '../../lib/util';
 import { sanitizeHtml } from '../../lib/sanitize';
 import type { NewsItem } from '../../types';
 
-interface Draft { id?: string; title: string; excerpt: string; content: string; image_url: string | null; published: boolean }
-const EMPTY: Draft = { title: '', excerpt: '', content: '', image_url: null, published: false };
+interface Draft { id?: string; title: string; excerpt: string; content: string; image_url: string | null; published: boolean; event_at: string; event_location: string }
+const EMPTY: Draft = { title: '', excerpt: '', content: '', image_url: null, published: false, event_at: '', event_location: '' };
 
 export default function NewsAdmin() {
   const toast = useToast();
@@ -33,6 +33,8 @@ export default function NewsAdmin() {
     const payload = {
       title: draft.title.trim(), excerpt: draft.excerpt.trim(), content: sanitizeHtml(draft.content),
       image_url: draft.image_url, published: draft.published,
+      event_at: draft.event_at ? new Date(draft.event_at).toISOString() : null,
+      event_location: draft.event_at ? draft.event_location.trim() : '',
     };
     const { error } = draft.id
       ? await supabase.from('news').update(payload).eq('id', draft.id)
@@ -77,7 +79,7 @@ export default function NewsAdmin() {
                     <td className="muted">{fmtDate(n.published_at ?? n.created_at)}</td>
                     <td className="actions">
                       <button className="btn btn-ghost btn-sm" onClick={() => togglePublish(n)}>{n.published ? 'Жарияланымнан алу' : 'Жариялау'}</button>
-                      <button className="btn btn-ghost btn-sm" onClick={() => setDraft({ id: n.id, title: n.title, excerpt: n.excerpt, content: n.content, image_url: n.image_url, published: n.published })}>Өзгерту</button>
+                      <button className="btn btn-ghost btn-sm" onClick={() => setDraft({ id: n.id, title: n.title, excerpt: n.excerpt, content: n.content, image_url: n.image_url, published: n.published, event_at: n.event_at ? new Date(n.event_at).toISOString().slice(0, 16) : '', event_location: n.event_location ?? '' })}>Өзгерту</button>
                       <button className="btn btn-danger btn-sm" onClick={() => remove(n)}>Өшіру</button>
                     </td>
                   </tr>
@@ -99,6 +101,12 @@ export default function NewsAdmin() {
             <Field label="Толық мәтін">
               <RichEditor value={draft.content} onChange={(html) => setDraft({ ...draft, content: html })} />
             </Field>
+            <details className="card pad mini" key={draft.id ?? 'new'} open={!!draft.event_at}>
+              <summary><b>Іс-шара күнтізбесіне қосу</b></summary>
+              <p className="muted small">Олимпиада, жиналыс, мереке және басқа алдағы мектеп іс-шаралары.</p>
+              <Field label="Күні мен уақыты"><input className="input" type="datetime-local" value={draft.event_at} onChange={(e) => setDraft({ ...draft, event_at: e.target.value })} /></Field>
+              <Field label="Өтетін орны"><input className="input" maxLength={160} value={draft.event_location} onChange={(e) => setDraft({ ...draft, event_location: e.target.value })} /></Field>
+            </details>
             <ImageUpload bucket="news-images" value={draft.image_url} onChange={(u) => setDraft({ ...draft, image_url: u })} />
             <label className="check">
               <input type="checkbox" checked={draft.published} onChange={(e) => setDraft({ ...draft, published: e.target.checked })} />

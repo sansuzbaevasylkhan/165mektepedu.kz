@@ -12,6 +12,9 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import { Privacy, Terms } from './pages/Legal';
 import NotFound from './pages/NotFound';
+import Events from './pages/Events';
+import Faq from './pages/Faq';
+import Contact from './pages/Contact';
 
 // Ауыр бөлімдер қажет болғанда ғана жүктеледі (жылдам ашылу үшін)
 const Ubt = lazy(() => import('./pages/Ubt'));
@@ -29,6 +32,7 @@ const Assessments = lazy(() => import('./pages/Assessments'));
 
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
 const NewsAdmin = lazy(() => import('./pages/admin/NewsAdmin'));
+const ContactInbox = lazy(() => import('./pages/admin/ContactInbox'));
 const AboutAdmin = lazy(() => import('./pages/admin/AboutAdmin'));
 const GalleryAdmin = lazy(() => import('./pages/admin/GalleryAdmin'));
 const UbtAdmin = lazy(() => import('./pages/admin/UbtAdmin'));
@@ -89,6 +93,9 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="news" element={<News />} />
             <Route path="news/:id" element={<NewsDetail />} />
+            <Route path="events" element={<Events />} />
+            <Route path="faq" element={<Faq />} />
+            <Route path="contact" element={<Contact />} />
             <Route path="about" element={<About />} />
             <Route path="login" element={<Login />} />
             <Route path="register" element={<Register />} />
@@ -137,6 +144,7 @@ export default function App() {
             <Route path="students" element={<Navigate to="/admin/teachers" replace />} />
             <Route path="parents" element={<Navigate to="/admin/teachers" replace />} />
             <Route path="news" element={<NewsAdmin />} />
+            <Route path="contact" element={<ContactInbox />} />
             <Route path="about" element={<AboutAdmin />} />
             <Route path="gallery" element={<GalleryAdmin />} />
             <Route path="ubt" element={<Navigate to="/admin/ubt/subjects" replace />} />

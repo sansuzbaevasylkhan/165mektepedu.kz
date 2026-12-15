@@ -10,6 +10,7 @@ import { friendlyError } from '../lib/errors';
 import { useRealtime } from '../lib/useRealtime';
 import { useSeo } from '../lib/seo';
 import { useSettings } from '../context/SettingsContext';
+import { supabase } from '../lib/supabase';
 import { lines, parseJson, type AboutContent } from '../lib/settings';
 import type { ContentItem } from '../types';
 
@@ -75,6 +76,11 @@ export default function About() {
   const mission = saved.mission?.trim() || about.mission;
   const goal = saved.goal?.trim() || about.goal;
   const teachers = useAsync(() => api.content('teacher'), []);
+  const subjects = useAsync(async () => {
+    const { data, error } = await supabase.from('subjects').select('id,title,description,image_url').order('sort_order');
+    if (error) throw error;
+    return data ?? [];
+  }, []);
   const schoolAchievements = useAsync(() => api.content('achievement'), []);
   const studentAchievements = useAsync(() => api.content('student_achievement'), []);
   const gallery = useAsync(() => api.content('gallery'), []);
@@ -85,6 +91,7 @@ export default function About() {
     schoolAchievements.reload();
     studentAchievements.reload();
     gallery.reload();
+    subjects.reload();
   });
   const [photo, setPhoto] = useState<ContentItem | null>(null);
 
@@ -126,6 +133,16 @@ export default function About() {
             : teachers.error ? <ErrorState message={friendlyError(teachers.error)} onRetry={teachers.reload} />
             : !teachers.data?.length ? <Empty title="Мұғалімдер тізімі жақында толтырылады" />
             : <div className="grid grid-4">{teachers.data.map((x) => <PersonCard key={x.id} item={x} />)}</div>}
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="container">
+          <h2 className="section-title">Оқытылатын пәндер</h2>
+          {subjects.loading ? <Spinner />
+            : subjects.error ? <ErrorState message={friendlyError(subjects.error)} onRetry={subjects.reload} />
+            : !subjects.data?.length ? <Empty title="Пәндер тізімі әлі жарияланбаған" />
+            : <div className="grid grid-3">{subjects.data.map((subject) => <article className="card pad" key={subject.id}><h3>{subject.title}</h3>{subject.description && <p className="muted">{subject.description}</p>}</article>)}</div>}
         </div>
       </section>
 

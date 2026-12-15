@@ -20,6 +20,8 @@ export interface NewsItem {
   image_url: string | null;
   published: boolean;
   published_at: string | null;
+  event_at?: string | null;
+  event_location?: string;
   created_at: string;
 }
 
