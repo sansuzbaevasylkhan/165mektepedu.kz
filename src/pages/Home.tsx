@@ -4,7 +4,6 @@ import {
   NewsSection, SocialSection, UbtSection,
 } from '../components/HomeSections';
 import { Icon } from '../components/Icons';
-import { HeroScenery } from '../components/HeroScenery';
 import { useSeo } from '../lib/seo';
 import { useSettings } from '../context/SettingsContext';
 import { homeSectionOrder, parseJson, safeHref, type HomeContent } from '../lib/settings';
@@ -51,9 +50,10 @@ export default function Home() {
   return (
     <>
       <section className="hero hero-stage">
-        <img className="hero-bg" src={heroImage} alt="" aria-hidden="true" fetchPriority="high" />
+        <video className="hero-bg" autoPlay muted loop playsInline preload="metadata" poster={heroImage} aria-hidden="true" tabIndex={-1}>
+          <source src="/videos/home-hero.mp4" type="video/mp4" />
+        </video>
         <div className="hero-shade" aria-hidden="true" />
-        <HeroScenery />
         <div className="container hero-inner">
           <div className="hero-text">
             <span className="eyebrow">{eyebrow}</span>
