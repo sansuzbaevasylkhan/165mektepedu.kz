@@ -11,9 +11,9 @@ export function ContactList() {
   const t = useT();
   const rows = [
     { icon: 'pin' as const, label: t('footer.address'), value: settings.address, href: '' },
-    { icon: 'phone' as const, label: t('footer.phone'), value: settings.phone, href: settings.phone ? `tel:${settings.phone.replace(/[^\d+]/g, '')}` : '' },
+    { icon: 'phone' as const, label: t('footer.phone'), value: settings.phone?.trim() || '+77023962611', href: `tel:${(settings.phone?.trim() || '+77023962611').replace(/[^\d+]/g, '')}` },
     { icon: 'mail' as const, label: t('footer.email'), value: settings.email, href: settings.email ? `mailto:${settings.email}` : '' },
-    { icon: 'clock' as const, label: t('footer.hours'), value: settings.working_hours, href: '' },
+    { icon: 'clock' as const, label: t('footer.hours'), value: settings.working_hours?.trim() || 'Күн сайын 07:00–21:00', href: '' },
   ];
   return (
     <ul className="contact-list">
