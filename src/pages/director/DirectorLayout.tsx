@@ -39,6 +39,8 @@ const GROUPS: DirectorGroup[] = [
     title: 'Сабақ кестесі',
     items: [
       { to: '/direktor-admin/timetable', label: 'Сабақ кестесі', icon: 'clock' },
+      { to: '/direktor-admin/bell-schedule', label: 'Қоңырау кестесі', icon: 'clock' },
+      { to: '/direktor-admin/parent-meetings', label: 'Ата-аналар жиналысы', icon: 'users' },
       { to: '/direktor-admin/history', label: 'Өзгерістер тарихы', icon: 'history' },
     ],
   },

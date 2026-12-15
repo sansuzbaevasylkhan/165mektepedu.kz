@@ -37,6 +37,7 @@ export default function Timetable() {
             </p>
           </div>
           <div className="row">
+            <Link to="/bell-schedule" className="btn btn-ghost btn-sm">Қоңырау кестесі</Link>
             {isTeacher && <Link to="/staff/admissions" className="btn btn-ghost btn-sm">Қабылдау өтініштері</Link>}
             <span className="badge badge-open">{entries.length} сабақ</span>
           </div>

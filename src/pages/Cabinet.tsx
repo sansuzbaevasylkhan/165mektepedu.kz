@@ -265,6 +265,11 @@ function ParentCabinet({ profile }: { profile: Profile }) {
       <DashboardHeader profile={profile} />
 
       <div className="tch-quick">
+        <Link to="/cabinet/meetings" className="adm-quick-card">
+          <Icon name="calendar" size={22} />
+          <b>Ата-аналар жиналысы</b>
+          <span className="muted small">Күнін қарап, балаңыз үшін қатысатыныңызды растаңыз</span>
+        </Link>
         <Link to="/cabinet/admission" className="adm-quick-card">
           <Icon name="cap" size={22} />
           <b>Оқушыны мектепке қабылдау</b>

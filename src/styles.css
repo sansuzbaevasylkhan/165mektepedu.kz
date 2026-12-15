@@ -357,6 +357,9 @@ main { min-height: 60vh; }
 .faq-item summary { cursor: pointer; }
 .faq-item p { margin: 14px 0 0; }
 .event-card { border-left: 4px solid var(--gold); }
+.bell-group { margin-top: 18px; }
+.bell-form { width: min(680px, 100%); max-height: 92vh; overflow: auto; }
+.meeting-card { border-left: 4px solid var(--gold); }
 .socials { display: flex; flex-wrap: wrap; gap: 10px; }
 .social { display: inline-flex; align-items: center; gap: 10px; min-width: 46px; height: 46px; padding: 0 12px; justify-content: center; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); transition: 0.25s; }
 a.social:hover { color: var(--on-gold); background: linear-gradient(135deg, var(--gold), var(--gold-2)); transform: translateY(-3px); }
