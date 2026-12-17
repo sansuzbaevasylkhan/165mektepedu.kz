@@ -15,9 +15,6 @@ import NotFound from './pages/NotFound';
 import Events from './pages/Events';
 import Faq from './pages/Faq';
 import Contact from './pages/Contact';
-import AcademicCalendar from './pages/AcademicCalendar';
-import ClassTeachers from './pages/ClassTeachers';
-import Clubs from './pages/Clubs';
 
 // Ауыр бөлімдер қажет болғанда ғана жүктеледі (жылдам ашылу үшін)
 const Ubt = lazy(() => import('./pages/Ubt'));
@@ -34,6 +31,9 @@ const CareerCenter = lazy(() => import('./pages/career/CareerCenter'));
 const Assessments = lazy(() => import('./pages/Assessments'));
 const BellSchedule = lazy(() => import('./pages/BellSchedule'));
 const ParentMeetings = lazy(() => import('./pages/ParentMeetings'));
+const AcademicCalendar = lazy(() => import('./pages/AcademicCalendar'));
+const ClassTeachers = lazy(() => import('./pages/ClassTeachers'));
+const Clubs = lazy(() => import('./pages/Clubs'));
 
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
 const NewsAdmin = lazy(() => import('./pages/admin/NewsAdmin'));
@@ -74,6 +74,7 @@ const TeacherMessages = lazy(() => import('./pages/teacher/TeacherMessages'));
 const TeacherReports = lazy(() => import('./pages/teacher/TeacherReports'));
 const TeacherTasks = lazy(() => import('./pages/teacher/TeacherTasks'));
 const TeacherTests = lazy(() => import('./pages/teacher/TeacherTests'));
+const InteractiveLessons = lazy(() => import('./pages/teacher/InteractiveLessons'));
 const TeacherMaterials = lazy(() => import('./pages/teacher/TeacherMaterials'));
 const TeacherCareer = lazy(() => import('./pages/teacher/TeacherCareer'));
 
@@ -141,6 +142,7 @@ export default function App() {
             <Route path="reports" element={<TeacherReports />} />
             <Route path="tasks" element={<TeacherTasks />} />
             <Route path="tests" element={<TeacherTests />} />
+            <Route path="interactive-lessons" element={<InteractiveLessons />} />
             <Route path="materials" element={<TeacherMaterials />} />
             <Route path="career" element={<TeacherCareer />} />
             <Route path="bjb-tjb" element={<Assessments />} />
@@ -187,10 +189,10 @@ export default function App() {
           <Route path="direktor-admin" element={<RequireDirector><DirectorLayout /></RequireDirector>}>
             <Route index element={<DirectorDashboard />} />
             <Route path="parent-meetings" element={<ParentMeetingsAdmin />} />
-            <Route path="bell-schedule" element={<BellSchedule manage />} />
             <Route path="calendar" element={<AcademicCalendarAdmin />} />
             <Route path="class-teachers" element={<ClassTeachers manage />} />
             <Route path="clubs" element={<Clubs manage />} />
+            <Route path="bell-schedule" element={<BellSchedule manage />} />
             <Route path="news" element={<NewsAdmin />} />
             <Route path="admissions" element={<AdmissionsAdmin />} />
             <Route path="documents" element={<DocumentsCenter />} />
