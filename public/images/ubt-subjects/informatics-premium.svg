@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+ <defs>
+  <linearGradient id="bg" x1="65" y1="48" x2="1128" y2="737" gradientUnits="userSpaceOnUse"><stop stop-color="#07152F"/><stop offset=".55" stop-color="#123C80"/><stop offset="1" stop-color="#07152F"/></linearGradient>
+  <linearGradient id="screen" x1="420" y1="198" x2="875" y2="484" gradientUnits="userSpaceOnUse"><stop stop-color="#123B75"/><stop offset="1" stop-color="#071326"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#48E6FF"/><stop offset="1" stop-color="#1597E8"/></linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+ </defs>
+ <rect width="1200" height="760" rx="38" fill="url(#bg)"/>
+ <circle cx="985" cy="172" r="169" fill="#168BFF" fill-opacity=".12"/><circle cx="242" cy="642" r="200" fill="#FFD700" fill-opacity=".06"/>
+ <g opacity=".22" fill="#65DFFF"><circle cx="944" cy="84" r="4"/><circle cx="1001" cy="116" r="3"/><circle cx="1072" cy="82" r="4"/><circle cx="1024" cy="195" r="3"/><circle cx="1104" cy="228" r="4"/><circle cx="948" cy="272" r="3"/></g>
+ <path d="M918 108v170m-58-86h116m-100-40 84 82m0-82-84 82" stroke="#52DDFC" stroke-opacity=".25" stroke-width="2"/>
+ <ellipse cx="654" cy="580" rx="284" ry="38" fill="#22C8FF" fill-opacity=".36" filter="url(#glow)"/>
+ <rect x="390" y="178" width="538" height="350" rx="24" fill="#0A1223" stroke="#7ADCF7" stroke-opacity=".75" stroke-width="5"/>
+ <rect x="411" y="199" width="496" height="307" rx="13" fill="url(#screen)"/>
+ <path d="M588 199v307" stroke="#77B7E8" stroke-opacity=".24" stroke-width="2"/>
+ <text x="444" y="244" fill="#73DCF7" font-family="monospace" font-size="17">01  /  PYTHON</text>
+ <text x="443" y="292" fill="#D6E9FF" font-family="monospace" font-size="20">&gt; def solve(n):</text>
+ <text x="463" y="326" fill="#9BCBFF" font-family="monospace" font-size="19">for i in range(n):</text>
+ <text x="483" y="360" fill="#70E6D4" font-family="monospace" font-size="19">print(i ** 2)</text>
+ <text x="443" y="414" fill="#FFD76C" font-family="monospace" font-size="18">&gt;&gt;&gt; solve(5)</text>
+ <text x="443" y="453" fill="#77E7A8" font-family="monospace" font-size="18">0  1  4  9  16</text>
+ <circle cx="655" cy="514" r="5" fill="#8BE5FF"/>
+ <path d="m331 550 70-25h510l70 25-41 34H372l-41-34Z" fill="#7FB8D5" fill-opacity=".9" stroke="#C4F3FF" stroke-opacity=".7" stroke-width="3"/>
+ <path d="m434 542 32-11h382l31 11-25 20H459l-25-20Z" fill="#172D4C"/>
+ <path d="m556 563 7 10h103l7-10" stroke="#C5F3FF" stroke-opacity=".6" stroke-width="3"/>
+ <g transform="translate(948 372)"><rect width="150" height="150" rx="30" fill="#071A31" stroke="url(#cyan)" stroke-width="4"/><path d="m42 48 66 27-66 27V48Z" fill="#42DEFF"/><path d="m48 102 16 16 42-43" stroke="#FFD75E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g font-family="Arial,sans-serif"><text x="76" y="190" fill="#FFD84D" font-size="22" font-weight="700" letter-spacing="6">ҰБТ  /  БЕЙІНДІК ПӘН</text><text x="74" y="282" fill="#FFFFFF" font-size="62" font-weight="800">ИНФОРМАТИКА</text><text x="78" y="329" fill="#C8D8F1" font-size="24">Алгоритмдер · Python · цифрлық сауат</text><rect x="78" y="376" width="210" height="4" rx="2" fill="#FFD700"/></g>
+ <g fill="#78DDF7" fill-opacity=".5"><circle cx="162" cy="481" r="3"/><circle cx="216" cy="508" r="4"/><circle cx="277" cy="468" r="2"/><circle cx="205" cy="568" r="3"/><circle cx="291" cy="578" r="4"/></g>
+</svg>
