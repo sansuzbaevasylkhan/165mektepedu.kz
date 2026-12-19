@@ -47,12 +47,14 @@ export default function Ubt() {
           {allSubjects.map((s, i) => {
             const ls = data.lessons.filter((l) => l.subject_id === s.id);
             const pct = ls.length ? Math.round(ls.reduce((a, l) => a + lessonPercent(l), 0) / ls.length) : 0;
+            const shortDescription = s.description?.trim() || (ls.length ? 'Бейнесабақтар мен тесттер арқылы пәнді меңгеріп, біліміңізді тексеріңіз.' : 'Бұл пәнге арналған оқу материалдары жақында жарияланады.');
             return (
               <Reveal key={s.id} delay={(i % 3) * 60}>
-                <Link to={`/ubt/${s.id}`} className={`card pad interactive subject-card ${s.title.trim().toLocaleLowerCase('kk-KZ') === 'информатика' ? 'ubt-informatics-card' : ''}`}>
-                  {s.title.trim().toLocaleLowerCase('kk-KZ') === 'информатика' ? <img className="ubt-subject-cover" src="/images/ubt-subjects/informatics-premium.svg" alt="Информатика пәнінің мұқабасы" /> : s.image_url ? <img className="ubt-subject-cover" src={s.image_url} alt={`${s.title} пәні`} /> : <div className="adv-icon"><Icon name="book" size={26} /></div>}
-                  <h3>{s.title}</h3>
-                  {ls.length ? <><p className="muted small">{ls.filter((l) => l.completed).length} / {ls.length} {t('ubt.lessons').toLowerCase()}</p><ProgressBar value={pct} slim /></> : <p className="muted small">Оқу материалдары жүктелуде · Пәнді ашу</p>}
+                <Link to={`/ubt/${s.id}`} className={`card interactive subject-card ubt-subject-premium ${s.title.trim().toLocaleLowerCase('kk-KZ') === 'информатика' ? 'ubt-informatics-card' : ''}`}>
+                  <img className="ubt-subject-cover" src={s.title.trim().toLocaleLowerCase('kk-KZ') === 'информатика' ? '/images/ubt-subjects/informatics-premium.svg' : s.image_url || '/images/hero-school.jpg'} alt={`${s.title} пәнінің мұқабасы`} loading="lazy" />
+                  <div className="ubt-subject-content"><span className="ubt-subject-kicker">ҰБТ пәні</span><h3>{s.title}</h3><p className="muted small">{shortDescription}</p>
+                  {ls.length ? <><p className="muted small">{ls.filter((l) => l.completed).length} / {ls.length} {t('ubt.lessons').toLowerCase()} аяқталды</p><ProgressBar value={pct} slim /></> : <p className="muted small">Сабақ материалдары әзірленуде</p>}
+                  <span className="btn btn-gold btn-sm ubt-subject-open">Пәнді ашу <Icon name="arrow" size={15}/></span></div>
                 </Link>
               </Reveal>
             );
