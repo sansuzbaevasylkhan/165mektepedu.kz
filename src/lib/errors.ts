@@ -23,6 +23,8 @@ const MAP: [RegExp, string][] = [
   [/DIRECTOR_TELEGRAM_NOT_VERIFIED|DIRECTOR_REGISTRATION_NOT_COMPLETED|DIRECTOR_TELEGRAM_REQUIRED/, 'Telegram ботта телефон нөміріңізді растаңыз.'],
   [/DIRECTOR_PHONE_ALREADY_REGISTERED|User already registered|already been registered|duplicate key|profiles_phone_key/i, 'Бұл телефон нөмірімен аккаунт бұрын тіркелген.'],
   [/TELEGRAM_BOT_NOT_CONFIGURED|TELEGRAM_BOT_USERNAME_MISMATCH/, 'Telegram бот әлі бапталмаған. Мектеп әкімшілігіне хабарласыңыз.'],
+  [/TELEGRAM_API_401/, 'Telegram бот токені жарамсыз. Әкімшіге хабарласыңыз.'],
+  [/TELEGRAM_API_400|TELEGRAM_API_403/, 'Telegram ботын растау қызметі дұрыс бапталмаған. Әкімшіге хабарласыңыз.'],
   [/TELEGRAM_RETRY_LATER/, 'Жаңа растау сұрауын аз уақыттан кейін жіберіңіз.'],
   [/TELEGRAM_SERVICE_UNAVAILABLE|TELEGRAM_API_/, 'Telegram қызметімен байланыс уақытша қолжетімсіз. Кейінірек қайталап көріңіз.'],
   [/Database error saving new user/i, 'Тіркелу болмады. Директор телефонын мектеп алдын ала бекітуі керек.'],

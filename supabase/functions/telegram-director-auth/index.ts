@@ -88,12 +88,6 @@ async function handleStart(admin: ReturnType<typeof serviceClient>, body: Record
     return json({ error: 'INVALID_REGISTRATION_DATA' }, 400);
   }
 
-  const { data: approved, error: allowlistError } = await admin
-    .from('director_signup_allowlist').select('phone,claimed_user_id').eq('phone', phone).maybeSingle();
-  if (allowlistError) throw new Error('ALLOWLIST_LOOKUP_FAILED');
-  if (!approved) return json({ error: 'DIRECTOR_NOT_APPROVED' }, 403);
-  if (approved.claimed_user_id) return json({ error: 'DIRECTOR_PHONE_ALREADY_REGISTERED' }, 409);
-
   const { data: previous, error: previousError } = await admin
     .from('director_telegram_registrations')
     .select('id,created_at,status')
@@ -236,8 +230,11 @@ Deno.serve(async (req) => {
     return json({ error: 'INVALID_ACTION' }, 400);
   } catch (error) {
     const message = error instanceof Error ? error.message : '';
+    // Keep configuration/API failure diagnostics in Edge Function logs without logging tokens or phone data.
+    console.error(`[telegram-director-auth] ${message || 'unknown_error'}`);
     if (message === 'TELEGRAM_BOT_NOT_CONFIGURED') return json({ error: message }, 503);
     if (message === 'TELEGRAM_BOT_USERNAME_MISMATCH') return json({ error: message }, 503);
+    if (/^TELEGRAM_API_\d+$/.test(message)) return json({ error: message }, 502);
     return json({ error: 'TELEGRAM_SERVICE_UNAVAILABLE' }, 500);
   }
 });
