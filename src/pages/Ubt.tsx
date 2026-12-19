@@ -18,7 +18,7 @@ export default function Ubt() {
   if (loading) return <Spinner />;
   if (error || !data) return <section className="container page"><ErrorState message={friendlyError(error)} onRetry={reload} /></section>;
 
-  const withLessons = data.subjects.filter((s) => data.lessons.some((l) => l.subject_id === s.id) || s.title.trim().toLocaleLowerCase('kk-KZ') === 'информатика');
+  const allSubjects = data.subjects;
   const overall = overallPercent(data.lessons);
   const done = data.lessons.filter((l) => l.completed).length;
 
@@ -40,17 +40,17 @@ export default function Ubt() {
       </div>
 
       <h2 className="section-title left">{t('ubt.subjects')}</h2>
-      {withLessons.length === 0 ? (
+      {allSubjects.length === 0 ? (
         <Empty title="Сабақтар әзірге қосылмаған" text="Әкімшілік видеосабақтарды жақында жариялайды." />
       ) : (
         <div className="grid grid-3">
-          {withLessons.map((s, i) => {
+          {allSubjects.map((s, i) => {
             const ls = data.lessons.filter((l) => l.subject_id === s.id);
             const pct = ls.length ? Math.round(ls.reduce((a, l) => a + lessonPercent(l), 0) / ls.length) : 0;
             return (
               <Reveal key={s.id} delay={(i % 3) * 60}>
                 <Link to={`/ubt/${s.id}`} className={`card pad interactive subject-card ${s.title.trim().toLocaleLowerCase('kk-KZ') === 'информатика' ? 'ubt-informatics-card' : ''}`}>
-                  {s.title.trim().toLocaleLowerCase('kk-KZ') === 'информатика' ? <img className="ubt-subject-cover" src="/images/ubt-subjects/informatics-premium.svg" alt="Информатика пәнінің мұқабасы" /> : <div className="adv-icon"><Icon name="book" size={26} /></div>}
+                  {s.title.trim().toLocaleLowerCase('kk-KZ') === 'информатика' ? <img className="ubt-subject-cover" src="/images/ubt-subjects/informatics-premium.svg" alt="Информатика пәнінің мұқабасы" /> : s.image_url ? <img className="ubt-subject-cover" src={s.image_url} alt={`${s.title} пәні`} /> : <div className="adv-icon"><Icon name="book" size={26} /></div>}
                   <h3>{s.title}</h3>
                   {ls.length ? <><p className="muted small">{ls.filter((l) => l.completed).length} / {ls.length} {t('ubt.lessons').toLowerCase()}</p><ProgressBar value={pct} slim /></> : <p className="muted small">Оқу материалдары жүктелуде · Пәнді ашу</p>}
                 </Link>
