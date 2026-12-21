@@ -37,6 +37,7 @@ export default function DirectorLogin() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const checking = useRef(false);
+  const completing = useRef(false);
 
   useEffect(() => {
     if (loading || !profile || mode !== 'login') return;
@@ -55,7 +56,25 @@ export default function DirectorLogin() {
         if (!active) return;
         setRegistrationStatus(status);
         setError(null);
-        if (status === 'verified') setNotice('Телефон Telegram ботта расталды. Тіркелуді аяқтаңыз.');
+        if (status === 'verified') {
+          setNotice('Телефон расталды. Аккаунтыңыз автоматты түрде тіркеліп жатыр…');
+          if (!completing.current) {
+            completing.current = true;
+            try {
+              const p = await completeDirectorTelegramRegistration({
+                role: 'director', firstName, lastName, phoneDigits: phone, password, ticket,
+              });
+              if (p.role !== 'director') throw new Error('DIRECTOR_REGISTRATION_NOT_COMPLETED');
+              nav('/direktor-admin', { replace: true });
+            } catch (err) {
+              if (active) {
+                setError(friendlyError(err));
+                setNotice(null);
+              }
+              completing.current = false;
+            }
+          }
+        }
         else if (status === 'waiting_contact') setNotice('Боттағы «Телефон нөмірімді растау» батырмасын басыңыз.');
         else if (status === 'pending') setNotice('Telegram ботты ашып, нөміріңізді растаңыз.');
         else if (status === 'expired') setError('Растау сілтемесінің мерзімі аяқталды. Қайта тіркелу сілтемесін алыңыз.');
@@ -74,7 +93,8 @@ export default function DirectorLogin() {
       active = false;
       window.clearInterval(timer);
     };
-  }, [mode, step, ticket, registrationStatus, checkDirectorTelegramRegistration]);
+  }, [mode, step, ticket, registrationStatus, checkDirectorTelegramRegistration,
+    completeDirectorTelegramRegistration, firstName, lastName, phone, password, nav]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -158,6 +178,7 @@ export default function DirectorLogin() {
     setTicket('');
     setTelegramUrl('');
     setRegistrationStatus('pending');
+    completing.current = false;
   };
 
   return (
@@ -168,13 +189,13 @@ export default function DirectorLogin() {
           <span className="logo-text big">{settings.school_name?.trim() || '165 MEKTEP'}</span>
         </div>
         <span className="admin-auth-kicker">DIRECTOR ACCESS</span>
-        <h1>{mode === 'register' ? 'Директор ретінде тіркелу' : 'Директор панеліне кіру'}</h1>
+        <h1>{mode === 'register' ? 'Директор ретінде тіркелу' : 'Директордың жеке кабинеті'}</h1>
         <p className="muted small">
           {mode === 'register'
             ? step === 'telegram'
               ? `${formatPhone(phone)} нөмірін Telegram ботта растаңыз.`
               : 'Тек алдын ала рұқсат берілген директор телефон нөмірі тіркеле алады.'
-            : 'Директор мен әкімші бұрынғы телефон нөмірі және құпиясөзімен кіре алады.'}
+            : 'Аккаунтыңыз бар болса, телефон нөмірі мен құпиясөз арқылы кіріңіз. Бірінші рет болсаңыз, төмендегі «Тіркелу» сілтемесін таңдаңыз.'}
         </p>
         <form className="form" onSubmit={submit} noValidate>
           {mode === 'register' && step === 'details' && <>
@@ -203,7 +224,7 @@ export default function DirectorLogin() {
                 {registrationStatus === 'waiting_contact'
                   ? 'Ботта телефон жіберу батырмасын басыңыз. Бет растауды автоматты тексереді.'
                   : registrationStatus === 'verified'
-                    ? 'Телефон расталды. Тіркелуді аяқтай аласыз.'
+                    ? 'Телефон расталды. Аккаунт автоматты түрде тіркеледі.'
                     : 'Ботта Start батырмасын басып, өз телефоныңызды контакт ретінде жіберіңіз.'}
               </p>
               {registrationStatus === 'expired' && (
@@ -215,10 +236,10 @@ export default function DirectorLogin() {
           )}
           {notice && <div className="alert alert-success" role="status">{notice}</div>}
           {error && <div className="alert alert-error" role="alert">{error}</div>}
-          {(mode === 'login' || step === 'details' || registrationStatus === 'verified') && (
+          {(mode === 'login' || step === 'details') && (
             <button className="btn btn-gold btn-block" disabled={busy}>
               {busy ? 'Тексерілуде...' : mode === 'login' ? 'Кіру'
-                : step === 'details' ? 'Telegram арқылы растау' : 'Растап тіркелу'}
+                : 'Telegram арқылы растау'}
             </button>
           )}
         </form>
@@ -237,7 +258,7 @@ export default function DirectorLogin() {
         )}
         <div className="admin-auth-footer">
           {mode === 'login'
-            ? <button type="button" className="link-gold" onClick={() => switchMode('register')}>Алғаш рет тіркелу</button>
+            ? <button type="button" className="link-gold" onClick={() => switchMode('register')}>Алғаш рет кіріп тұрсыз ба? Тіркелу</button>
             : <button type="button" className="link-gold" onClick={() => switchMode('login')}>Аккаунтыңыз бар ма? Кіру</button>}
         </div>
         <div className="admin-auth-footer">
