@@ -8,6 +8,7 @@ import { useSeo } from '../lib/seo';
 import { useSettings } from '../context/SettingsContext';
 import { homeSectionOrder, parseJson, safeHref, type HomeContent } from '../lib/settings';
 import { useT } from '../i18n';
+import { HolidayGreeting } from '../components/HolidayTheme';
 
 function HeroCta({ to, text, gold }: { to: string; text: string; gold: boolean }) {
   const cls = `btn ${gold ? 'btn-gold' : 'btn-ghost'} btn-lg`;
@@ -67,6 +68,7 @@ export default function Home() {
         </div>
       </section>
 
+      <HolidayGreeting />
       <EventsSection />
       {homeSectionOrder(settings.home_sections).map((id) => sections[id])}
     </>
