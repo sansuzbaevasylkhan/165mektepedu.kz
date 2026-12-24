@@ -90,12 +90,9 @@ function RegisterForm({ role }: { role: AuthRole }) {
 
       {error && <div className="alert alert-error" role="alert">{error}</div>}
 
-      {/* Келісім белгіленбесе немесе өрістер толық болмаса — ТІРКЕЛУ батырмасы көрсетілмейді */}
-      {agree && valid && (
-        <button className="btn btn-gold btn-block pop-in" disabled={busy}>
-          {busy ? t('common.loading') : t('auth.registerBtn')}
-        </button>
-      )}
+      <button type="submit" className="btn btn-gold btn-block" disabled={busy}>
+        {busy ? t('common.loading') : t('auth.registerBtn')}
+      </button>
     </form>
   );
 }
